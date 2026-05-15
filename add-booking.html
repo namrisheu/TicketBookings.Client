@@ -1,0 +1,33 @@
+const form = document.getElementById("booking-form");
+const message = document.getElementById("message");
+
+function showMessage(text, type = "danger") {
+    message.textContent = text;
+    message.className = `alert alert-${type}`;
+}
+
+function getFormData() {
+    return {
+        customerName: document.getElementById("customerName").value.trim(),
+        eventName: document.getElementById("eventName").value.trim(),
+        eventType: document.getElementById("eventType").value,
+        eventDate: document.getElementById("eventDate").value,
+        seatNumber: document.getElementById("seatNumber").value.trim(),
+        ticketQuantity: Number(document.getElementById("ticketQuantity").value),
+        ticketPrice: Number(document.getElementById("ticketPrice").value),
+        status: document.getElementById("status").value
+    };
+}
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const booking = getFormData();
+
+    try {
+        await storeHttp.add(booking);
+        window.location.href = "index.html";
+    } catch (error) {
+        showMessage("Could not save booking. Make sure the API is running.");
+    }
+});
